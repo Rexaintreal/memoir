@@ -96,3 +96,77 @@ nav a:hover {
     transform: scale(1.08) translateY(-4px);
     color: var(--bg);
 }
+
+#entry {
+    width: min(760px, 90vw);
+    height: 48vh;
+    padding: 24px;
+    border-radius: var(--card-corners);
+    border: 1px solid var(--borders);
+    background: var(--cards);
+    color: var(--primary-text);
+    font-family: "Newsreader", serif;
+    font-size: 20px;
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+    transition: all var(--slow) ease;
+    box-sizing: border-box;
+}
+
+#entry:focus {
+    border-color: var(--secondary-text);
+}
+
+#moods {
+    display: flex;
+    gap: 16px;
+    margin: 24px;
+}
+
+#moods button {
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+    cursor: pointer;
+    border: 1px solid var(--borders);
+    background-color: var(--cards);
+    color: var(--secondary-text);
+    transition: all var(--hover) ease;
+}
+
+#moods button:hover {
+    background-color: var(--primary-text);
+    transform: scale(1.08) translateY(-4px);
+    color: var(--bg);
+}
+
+#save {
+    padding: 12px 32px;
+    border-radius: 999px;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all var(--hover) ease;
+    color: var(--bg);
+    background-color: var(--primary-text);
+    cursor: pointer;
+}
+
+#save:hover {
+    transform: scale(1.08);
+}
+
+#save:active {
+    transform: scale(0.92);
+}
+
+
+#moods button:selected {
+    transform: translateY(-4px);
+    color: var(--bg);
+    background-color: var(--primary-text);
+    cursor: pointer;
+}
