@@ -1,6 +1,7 @@
 const theme = document.querySelector("#theme-toggle");
 const date = document.querySelector("#today");
 const moods = document.querySelectorAll("#moods button");
+const save = document.querySelector("#save");
 
 theme.addEventListener("click", () => {
     document.documentElement.classList.toggle("dark");
@@ -17,3 +18,15 @@ moods.forEach((currentMood) => {
         currentMood.classList.add("selected")
     })
 })
+
+if (save) {
+    save.addEventListener("click", () => {
+        const text = document.querySelector("#entry").value;
+        const picked = document.querySelector("#moods button.selected");
+        if(!text || !picked) return;
+        const log = JSON.parse(localStorage.getItem("entries")) || {};
+        const today = new Date().toLocaleDateString("en-CA");
+        log[today] = {text: text, mood: picked.dataset.mood, time: Date.now()};
+        localStorage.setItem("entries", JSON.stringify(log))
+    })
+}
