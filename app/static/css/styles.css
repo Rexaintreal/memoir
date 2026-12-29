@@ -164,7 +164,7 @@ nav a:hover {
 }
 
 
-#moods button:selected {
+#moods button.selected {
     transform: translateY(-4px);
     color: var(--bg);
     background-color: var(--primary-text);
