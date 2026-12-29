@@ -4,6 +4,10 @@
     --borders: #d2d2d7;
     --secondary-text: #6e6e73;
     --primary-text: #1d1d1f;
+    --button-corners: 12px;
+    --card-corners: 20px;
+    --hover: 0.2s;
+    --slow: 0.4s;
 }
 
 :root.dark {
@@ -25,4 +29,70 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    transition: background-color var(--slow) ease, color var(--slow) ease;
+}
+
+h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+p {
+    font-size: 20px;
+    color: var(--secondary-text);
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    font-size: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--borders);
+    background-color: var(--cards);
+    color: var(--primary-text);
+    cursor: pointer;
+    transition: all var(--hover) ease;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.08);
+}
+
+#theme-toggle:active {
+    transform: scale(0.92);
+}
+
+nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: var(--cards);
+    border: 1px solid var(--borders);
+    border-radius: 999px;
+}
+
+nav a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    color: var(--secondary-text);
+    text-decoration: none;
+    transition: all var(--hover) ease;
+    font-size: 20px;
+}
+
+nav a:hover {
+    background-color: var(--primary-text);
+    transform: scale(1.08) translateY(-4px);
+    color: var(--bg);
 }
