@@ -23,10 +23,16 @@ if (save) {
     save.addEventListener("click", () => {
         const text = document.querySelector("#entry").value;
         const picked = document.querySelector("#moods button.selected");
-        if(!text || !picked) return;
+        if(!text || !picked){
+            save.textContent = "Write and pick a mood first!"
+            setTimeout(() =>  save.textContent = "Save", 3000);
+            return;
+        }
         const log = JSON.parse(localStorage.getItem("entries")) || {};
         const today = new Date().toLocaleDateString("en-CA");
         log[today] = {text: text, mood: picked.dataset.mood, time: Date.now()};
-        localStorage.setItem("entries", JSON.stringify(log))
+        localStorage.setItem("entries", JSON.stringify(log));
+        save.textContent = "Saved!";
+        setTimeout(() => save.textContent = "Save", 3000);
     })
 }

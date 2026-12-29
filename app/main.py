@@ -13,3 +13,7 @@ def index(request: Request):
 @app.get("/write")
 def write(request: Request):
     return templates.TemplateResponse(request, "write.html")
+
+@app.get("/journals")
+def journals(request: Request):
+    return templates.TemplateResponse(request, "journals.html")
