@@ -183,41 +183,60 @@ nav a:hover {
 }
 
 
-#layout {
-    display: flex;
-    gap: 32px;
-    align-items: flex-start;
+#list {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 340px;
 }
-
 
 #list a {
-    display: block;
-    width: min(520px, 55vw);
+    position: absolute;
+    left: calc(50% - 220px);
+    width: 440px;
+    height: 340px;
+    padding: 24px;
     box-sizing: border-box;
-    padding: 16px 24px;
-    margin: 8px;
+    overflow: hidden;
     background-color: var(--cards);
     border: 1px solid var(--borders);
     border-radius: var(--card-corners);
+    white-space: pre-line;
     color: var(--primary-text);
     text-decoration: none;
-    white-space: pre-line;
+    transition: all 0.7s ease-in-out;
 }
 
-#list a:hover {
-    transform: translateY(-4px);
+#list a.center {
+    transform: none;
+    opacity: 1;
+    z-index: 2;
 }
 
-#calendar {
-    width: 320px;
-    padding: 24px;
-    background-color: var(--cards);
-    border: 1px solid var(--borders);
-    border-radius: var(--card-corners);
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-    box-sizing: border-box;
+#list a.left {
+    transform: translateX(-360px) scale(0.7) rotate(-6deg);
+    opacity: 0.5;
+    z-index: 1;
+}
+
+#list a.right {
+    transform: translateX(360px) scale(0.7) rotate(6deg);
+    opacity: 0.5;
+    z-index: 1;
+}
+
+#list a.gone-left {
+    transform: translateX(-600px) scale(0.7) rotate(-6deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+#list a.gone-right {
+    transform: translateX(600px) scale(0.7) rotate(6deg);
+    opacity: 0;
+    pointer-events: none;
 }
 
 body.top {
@@ -249,8 +268,43 @@ body.top {
 }
 
 
-#pager {
+
+#pager button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+#pager button {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--borders);
+    background-color: var(--cards);
+    color: var(--primary-text);
+    cursor: pointer;
     display: flex;
-    gap: 16px;
-    margin-top: 24px;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    transition: all var(--hover) ease;
+}
+
+#pager #prev {
+    left: 32px;
+}
+
+#pager #next {
+    right: 32px;
+}
+
+#pager button:hover:not(:disabled) {
+    transform: translateY(-50%) scale(1.08);
+}
+
+#pager button:disabled {
+    opacity: 0.3;
+    cursor: default;
 }

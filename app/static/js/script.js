@@ -41,15 +41,46 @@ if (save) {
 
 if (list) {
     const log = JSON.parse(localStorage.getItem("entries")) || {};
+    const names = Object.keys(log).sort().reverse();
+    const older = document.querySelector("#prev");
+    const newer = document.querySelector("#next");
+    let current = 0;
 
-    Object.keys(log).sort().reverse().forEach((day) => {
+    names.forEach((day) => {
         const card = document.createElement("a");
-        const teaser = log[day].text.slice(0, 60) + "...";
+        const teaser = log[day].text.slice(0, 200) + "...";
         card.href = "/entry?date=" + day;
         card.textContent = day + " : " + log[day].mood + "\n" + teaser;
         list.append(card);
+    });
+
+    const cards = document.querySelectorAll("#list a");
+
+    function show() {
+        cards.forEach((card, i) => {
+            card.classList.remove("center", "left", "right", "gone-left", "gone-right");
+            if (i === current) card.classList.add("center");
+            else if (i === current - 1) card.classList.add("left");
+            else if (i === current + 1) card.classList.add("right");
+            else if (i < current - 1) card.classList.add("gone-left");
+            else card.classList.add("gone-right");
+        });
+        older.disabled = current === 0;
+        newer.disabled = current >= names.length - 1;
     }
-)}
+
+    older.addEventListener("click", () => {
+        current -= 1;
+        show();
+    });
+
+    newer.addEventListener("click", () => {
+        current += 1;
+        show();
+    });
+
+    show();
+}
 
 
 if (heading) {
@@ -58,4 +89,17 @@ if (heading) {
     heading.textContent = day;
     document.querySelector("#entry-mood").textContent = log[day].mood;
     document.querySelector("#entry-text").textContent = log[day].text;
+    const dates = Object.keys(log).sort();
+    const spot = dates.indexOf(day);
+    const older = document.querySelector("#prev");
+    const newer = document.querySelector("#next");
+
+    older.disabled = spot === 0;
+    older.addEventListener("click", () => {
+        window.location.href = "/entry?date=" + dates[spot - 1];
+    });
+    newer.disabled = spot === dates.length - 1;
+    newer.addEventListener("click", () => {
+        window.location.href = "/entry?date=" +dates[spot+1];
+    });
 }
