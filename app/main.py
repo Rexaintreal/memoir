@@ -17,3 +17,7 @@ def write(request: Request):
 @app.get("/journals")
 def journals(request: Request):
     return templates.TemplateResponse(request, "journals.html")
+
+@app.get("/entry")
+def entry(request: Request):
+    return templates.TemplateResponse(request, "entry.html")

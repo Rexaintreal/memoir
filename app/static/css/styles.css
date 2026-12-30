@@ -181,3 +181,41 @@ nav a:hover {
 #feeling {
     margin: 24px 0 0;
 }
+
+
+#layout {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+
+#list a {
+    display: block;
+    width: min(520px, 55vw);
+    box-sizing: border-box;
+    padding: 16px 24px;
+    margin: 8px;
+    background-color: var(--cards);
+    border: 1px solid var(--borders);
+    border-radius: var(--card-corners);
+    color: var(--primary-text);
+    text-decoration: none;
+    white-space: pre-line;
+}
+
+#list a:hover {
+    transform: translateY(-4px);
+}
+
+#calendar {
+    width: 320px;
+    padding: 24px;
+    background-color: var(--cards);
+    border: 1px solid var(--borders);
+    border-radius: var(--card-corners);
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    box-sizing: border-box;
+}

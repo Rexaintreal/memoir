@@ -2,6 +2,8 @@ const theme = document.querySelector("#theme-toggle");
 const date = document.querySelector("#today");
 const moods = document.querySelectorAll("#moods button");
 const save = document.querySelector("#save");
+const list = document.querySelector("#list");
+const heading = document.querySelector("#entry-date");
 
 theme.addEventListener("click", () => {
     document.documentElement.classList.toggle("dark");
@@ -35,4 +37,25 @@ if (save) {
         save.textContent = "Saved!";
         setTimeout(() => save.textContent = "Save", 3000);
     })
+}
+
+if (list) {
+    const log = JSON.parse(localStorage.getItem("entries")) || {};
+
+    Object.keys(log).sort().reverse().forEach((day) => {
+        const card = document.createElement("a");
+        const teaser = log[day].text.slice(0, 60) + "...";
+        card.href = "/entry?date=" + day;
+        card.textContent = day + " : " + log[day].mood + "\n" + teaser;
+        list.append(card);
+    }
+)}
+
+
+if (heading) {
+    const log = JSON.parse(localStorage.getItem("entries")) || {};
+    const day = new URLSearchParams(window.location.search).get("date");
+    heading.textContent = day;
+    document.querySelector("#entry-mood").textContent = log[day].mood;
+    document.querySelector("#entry-text").textContent = log[day].text;
 }
