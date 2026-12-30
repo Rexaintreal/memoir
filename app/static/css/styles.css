@@ -145,7 +145,7 @@ nav a:hover {
     color: var(--bg);
 }
 
-#save {
+#save, #pager button {
     padding: 12px 32px;
     border-radius: 999px;
     border: none;
@@ -158,11 +158,11 @@ nav a:hover {
     cursor: pointer;
 }
 
-#save:hover {
+#save:hover, #pager button:hover {
     transform: scale(1.08);
 }
 
-#save:active {
+#save:active, #pager button:active {
     transform: scale(0.92);
 }
 
@@ -218,4 +218,39 @@ nav a:hover {
     grid-template-columns: repeat(7, 1fr);
     gap: 8px;
     box-sizing: border-box;
+}
+
+body.top {
+    justify-content: flex-start;
+    padding-top: 128px;
+    box-sizing: border-box;
+}
+
+#entry-text {
+    width: min(760px, 90vw);
+    height: 42vh;
+    box-sizing: border-box;
+    padding: 32px;
+    background-color: var(--cards);
+    border: 1px solid var(--borders);
+    border-radius: var(--card-corners);
+    font-family: "Newsreader", serif;
+    font-size: 20px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-y: auto;
+}
+
+#entry-mood {
+    text-transform: capitalize;
+    padding: 8px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--borders);
+}
+
+
+#pager {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
 }
