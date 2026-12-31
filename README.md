@@ -5,6 +5,11 @@ Memoir is a minimal jorunaling app where you can write about your day without be
 <p align="center"> <img src="app/static/assets/page.png" alt="Memoir Preview" width="800"/> </p>
 
 
+## Live Link
+
+- **Vercel:** https://memoir-two-delta.vercel.app/write
+
+
 ## Features (not much but cool stuff :3)
 
 * **Animated landing page (`/`)** animation copied from a website credits below :p
