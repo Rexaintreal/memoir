@@ -27,7 +27,9 @@ Memoir is a minimal jorunaling app where you can write about your day without be
 
 * **Backend:** Python, FastAPI, Jinja2
 * **Frontend:** HTML, CSS, JavaScript
-- **Fonts & Icons:** [Newsreader](https://fonts.google.com/specimen/Newsreader) and [Nunito](https://fonts.google.com/specimen/Nunito) (via Google Fonts), [Font Awesome](https://cdnjs.com/libraries/font-awesome) (via cdnjs)
+* **Fonts & Icons:** [Newsreader](https://fonts.google.com/specimen/Newsreader) and [Nunito](https://fonts.google.com/specimen/Nunito) (via Google Fonts), [Font Awesome](https://cdnjs.com/libraries/font-awesome) (via cdnjs)
+* **Calendar** (`/calendar`)** with a monthly grid highlighting journaled days a live
+* **Profile (`/profile`)** showing total entries, words written, average words per entry, current streak, longest streak, and top mood
 
 
 ## Running it locally (try this its cool!)
@@ -66,25 +68,27 @@ Fast api is cool so it serves 4 html pages and static files the jorunaling happe
 ## Project structure (made using tree /f)
 
 ```text
-app/
-    main.py                   FastAPI routes and static mounting
-    static/
-        assets/
-            page.png          Front page preview screenshot
-        css/
-            styles.css        Theme variables, layout, wave lines, carousel, dialog, and toast styles
-        fonts/                (ready for local fonts)
-        js/
-            script.js         Theme toggle, write/save, carousel, entry view, delete dialog, and toast
-    templates/
-        index.html            Landing page with animated wave lines
-        write.html            Daily journal editor and mood picker
-        journals.html         Centered-card carousel and toast notification
-        entry.html            Full entry reader with pager and delete dialog
-.gitignore
-LICENSE
-README.md
-requirements.txt
+├── app/
+│   ├── main.py
+│   ├── static/
+│   │   ├── assets/
+│   │   │   ├── page.png
+│   │   │   └── page2.png
+│   │   ├── css/
+│   │   │   └── styles.css
+│   │   └── js/
+│   │       └── script.js
+│   └── templates/
+│       ├── calendar.html
+│       ├── entry.html
+│       ├── index.html
+│       ├── journals.html
+│       ├── profile.html
+│       └── write.html
+├── .gitignore
+├── LICENSE
+├── README.md
+└── requirements.txt
 ```
 
 ## Privacy

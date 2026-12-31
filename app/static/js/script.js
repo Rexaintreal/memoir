@@ -2,6 +2,7 @@ const theme = document.querySelector("#theme-toggle");
 const date = document.querySelector("#today");
 const moods = document.querySelectorAll("#moods button");
 const save = document.querySelector("#save");
+const record = document.querySelector("#record");
 const list = document.querySelector("#list");
 const heading = document.querySelector("#entry-date");
 const calendar = document.querySelector("#calendar");
@@ -340,4 +341,53 @@ if (calendar) {
             : streak === 1
                 ? '<i class="fa-solid fa-fire"></i> 1 day streak'
                 : '<i class="fa-solid fa-fire"></i> ' + streak + " day streak";
+}
+
+const profile = document.querySelector("#profile");
+
+if (profile) {
+    const log = JSON.parse(localStorage.getItem("entries")) || {};
+    const days = Object.keys(log).sort();
+
+    let words = 0;
+    const moodCount = {};
+    let longest = 0;
+    let run = 0;
+
+    days.forEach((day, i) => {
+        words += (log[day].text.match(/\S+/g) || []).length;
+        moodCount[log[day].mood] = (moodCount[log[day].mood] || 0) + 1;
+        const followsOn = i > 0 && Date.parse(day) - Date.parse(days[i - 1]) === 86400000;
+        run = followsOn ? run + 1 : 1;
+        longest = Math.max(longest, run);
+    });
+
+    let streak = 0;
+    const check = new Date();
+    if (!log[check.toLocaleDateString("en-CA")]) check.setDate(check.getDate() - 1);
+    while (log[check.toLocaleDateString("en-CA")]) {
+        streak +=1;
+        check.setDate(check.getDate() -1);
+    }
+
+    const topMood = Object.keys(moodCount).sort((a, b) => moodCount[b] - moodCount[a])[0];
+
+    const items = [
+        ["Entries", days.length],
+        ["Words written", words],
+        ["Words per entry", days.length ? Math.round(words / days.length) : 0],
+        ["Current streak", streak],
+        ["Longest streak", longest],
+        ["Top mood", topMood || "None yet"]
+    ];
+
+    items.forEach(([name, value]) => {
+        const card = document.createElement("div");
+        const number = document.createElement("strong");
+        const caption = document.createElement("span");
+        number.textContent = value;
+        caption.textContent = name;
+        card.append(number, caption);
+        profile.append(card);
+    });
 }

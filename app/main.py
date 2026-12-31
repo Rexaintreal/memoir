@@ -28,3 +28,7 @@ def entry(request: Request):
 @app.get("/calendar")
 def calendar(request: Request):
     return templates.TemplateResponse(request, "calendar.html")
+
+@app.get("/profile")
+def profile(request: Request):
+    return templates.TemplateResponse(request, "profile.html")
