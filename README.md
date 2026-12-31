@@ -12,6 +12,7 @@ Memoir is a minimal jorunaling app where you can write about your day without be
 
 ## Features (not much but cool stuff :3)
 
+- **Stats for nerds (`N` key)** that toggles a bottom-left panel showing your total entries, word count, `localStorage` size in bytes, and page load time (ignored while typing in the journal editor)
 * **Animated landing page (`/`)** animation copied from a website credits below :p
 * **Daily writing page (`/write`)** with today's formatted date, a clean Newsreader serif editor, and three mood options (Good, Okay, Bad)
 * **Journal card carousel (`/journals`)** that lets you glide through your past entries with a centered active card, tilted preview cards on each side, and side arrow navigation (used claude for this)
