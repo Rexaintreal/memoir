@@ -411,3 +411,76 @@ body.top {
 #toast-close:hover {
     color: var(--primary-text);
 }
+
+
+
+/* Wave lines background (adapted from aicssanimations.com) */
+.bgx-wave-lines {
+    --c: var(--secondary-text);
+    font-size: 16px;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    --sine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50Q100 -38 200 50T400 50' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
+    background:
+        radial-gradient(ellipse 60% 45% at 50% 50%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%),
+        var(--bg);
+    transition: background-color var(--slow) ease;
+}
+
+.bgx-wave-lines-set {
+    position: absolute;
+    inset: 0;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 25% 75%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 25% 75%, transparent);
+}
+
+.bgx-wave-lines-set span {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: calc(100% + var(--p));
+    height: calc(var(--p) / 4);
+    margin-top: calc(var(--p) / -8);
+    background: var(--primary-text);
+    opacity: 0.14;
+    -webkit-mask: var(--sine) 0 0 / var(--p) 100% repeat-x;
+    mask: var(--sine) 0 0 / var(--p) 100% repeat-x;
+    animation:
+        bgx-wave-lines-flow var(--t) linear infinite var(--dir, normal),
+        bgx-wave-lines-swell calc(var(--t) * 0.6) ease-in-out infinite alternate;
+}
+
+:root.dark .bgx-wave-lines-set span {
+    opacity: 0.22;
+}
+
+.bgx-wave-lines-set span:nth-child(1) { --p: 28em; --t: 7s; }
+.bgx-wave-lines-set span:nth-child(2) { --p: 22em; --t: 5s; --dir: reverse; }
+.bgx-wave-lines-set span:nth-child(3) { --p: 34em; --t: 9s; }
+.bgx-wave-lines-set span:nth-child(4) { --p: 18em; --t: 6s; --dir: reverse; }
+.bgx-wave-lines-set span:nth-child(5) { --p: 40em; --t: 11s; }
+
+@keyframes bgx-wave-lines-flow {
+    to { transform: translateX(calc(var(--p) * -1)); }
+}
+
+@keyframes bgx-wave-lines-swell {
+    from { scale: 1 0.55; }
+    to   { scale: 1 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgx-wave-lines,
+    .bgx-wave-lines *,
+    .bgx-wave-lines::before,
+    .bgx-wave-lines::after,
+    .bgx-wave-lines *::before,
+    .bgx-wave-lines *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
