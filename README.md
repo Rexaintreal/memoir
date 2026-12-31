@@ -64,6 +64,7 @@ Fast api is cool so it serves 4 html pages and static files the jorunaling happe
 * **Journal carousel animation:** Created with help from Claude
 * **Animated wave lines background (`index.html`):** Adapted from [AI CSS Animations](https://www.aicssanimations.com/directory/Animated-Backgrounds/wave-lines) and restyled to match Memoir's light/dark theme variables
 * **Voice typing:** using [Transformers.js](https://github.com/huggingface/transformers.js) and OpenAI's Whisper model
+- Used AI to help style the Stats panel (mood breakdown bars and 7-day word count sparkline)
 
 ## Project structure (made using tree /f)
 
