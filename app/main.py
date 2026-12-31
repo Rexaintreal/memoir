@@ -24,3 +24,7 @@ def journals(request: Request):
 @app.get("/entry")
 def entry(request: Request):
     return templates.TemplateResponse(request, "entry.html")
+
+@app.get("/calendar")
+def calendar(request: Request):
+    return templates.TemplateResponse(request, "calendar.html")

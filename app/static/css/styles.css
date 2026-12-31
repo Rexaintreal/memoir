@@ -531,3 +531,36 @@ body.top {
 #stats.hidden {
     display: none;
 }
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    width: min(460px, 90vw);
+    margin-top: 24px;
+}
+
+#calendar div {
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cards);
+    border: 1px solid var(--borders);
+    border-radius: var(--button-corners);
+    color: var(--secondary-text);
+    font-size: 16px;
+    transition: background-color var(--slow) ease, border-color var(--slow) ease, color var(--slow) ease;
+}
+
+#calendar div:empty {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+#calendar div.done {
+    background-color: var(--primary-text);
+    border-color: var(--primary-text);
+    color: var(--bg);
+    font-weight: 700;
+}

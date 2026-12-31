@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <script>
+        if (localStorage.getItem("theme") === "dark" ) {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Memoir</title>
+</head>
+<body class="top">
+    <button id="theme-toggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+    <nav>
+        <a href="/write" title="Write"><i class="fa-solid fa-pen"></i></a>
+        <a href="/journals" title="Journals"><i class="fa-solid fa-book"></i></a>
+        <a href="/calendar" title="Calendar"><i class="fa-solid fa-calendar"></i></a>
+    </nav>
+    <h1 id="month"></h1>
+    <div id="calendar"></div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@ const moods = document.querySelectorAll("#moods button");
 const save = document.querySelector("#save");
 const list = document.querySelector("#list");
 const heading = document.querySelector("#entry-date");
+const calendar = document.querySelector("#calendar");
 
 
 
@@ -168,3 +169,37 @@ document.addEventListener("keydown", (event) => {
         stats.classList.toggle("hidden");
     }
 });
+
+
+
+if (calendar) {
+    const log = JSON.parse(localStorage.getItem("entries")) || {};
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+
+    document.querySelector("#month").textContent = now.toLocaleDateString("en-GB", {
+        month: "long",
+        year: "numeric"
+    });
+
+    const blanks = new Date(year, month, 1).getDay();
+    const days = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < blanks; i++) {
+        const empty = document.createElement("div");
+        calendar.append(empty);
+    }
+
+    for (let day = 1; day <= days; day++) {
+        const box = document.createElement("div");
+        box.textContent = day;
+
+        const label = year + "-" + String(month + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+        if (log[label]) {
+            box.classList.add("done");
+        }
+
+        calendar.append(box);
+    }
+}
