@@ -2,7 +2,7 @@
 
 Memoir is a minimal jorunaling app where you can write about your day without being constantly monitored. Everything you write stays right inside your own browser with no accounts no tracking and no database watching over your data. This is the first ship for Battletown YSWS by HC more features to be added soon.
 
-<p align="center"> <img src="app/static/assets/page.png" alt="Memoir Preview" width="800"/> </p>
+<p align="center"> <img src="app/static/assets/pagev2.png" alt="Memoir Preview" width="800"/> </p>
 
 
 ## Live Link
