@@ -5,8 +5,11 @@ const save = document.querySelector("#save");
 const list = document.querySelector("#list");
 const heading = document.querySelector("#entry-date");
 
+
+
 theme.addEventListener("click", () => {
     document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
 });
 
 if (date) {
