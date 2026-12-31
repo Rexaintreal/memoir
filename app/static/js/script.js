@@ -83,6 +83,18 @@ if (list) {
     });
 
     show();
+
+    const toast = document.querySelector("#toast");
+    const toastClose = document.querySelector("#toast-close");
+    if (toast && sessionStorage.getItem("deleted")) {
+        sessionStorage.removeItem("deleted");
+        toast.classList.remove("hidden");
+        const timer = setTimeout(() => toast.classList.add("hidden"), 3000);
+        toastClose.addEventListener("click", () => {
+            clearTimeout(timer);
+            toast.classList.add("hidden");
+        });
+    }
 }
 
 
@@ -104,5 +116,23 @@ if (heading) {
     newer.disabled = spot === dates.length - 1;
     newer.addEventListener("click", () => {
         window.location.href = "/entry?date=" +dates[spot+1];
+    });
+    const remove = document.querySelector("#delete");
+    const dialog = document.querySelector("#confirm-delete");
+    const cancelBtn = document.querySelector("#cancel-delete");
+    const confirmBtn = document.querySelector("#confirm-delete-btn");
+    remove.addEventListener("click", () => {
+        dialog.showModal();
+    });
+
+    cancelBtn.addEventListener("click", () => {
+        dialog.close();
+    });
+
+    confirmBtn.addEventListener("click", () => {
+        delete log[day];
+        localStorage.setItem("entries", JSON.stringify(log));
+        sessionStorage.setItem("deleted", "1");
+        window.location.href = "/journals";
     });
 }

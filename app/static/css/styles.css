@@ -158,11 +158,11 @@ nav a:hover {
     cursor: pointer;
 }
 
-#save:hover, #pager button:hover {
+#save:hover {
     transform: scale(1.08);
 }
 
-#save:active, #pager button:active {
+#save:active {
     transform: scale(0.92);
 }
 
@@ -267,19 +267,19 @@ body.top {
     border: 1px solid var(--borders);
 }
 
-
-
-#pager button:disabled {
-    opacity: 0.3;
-    cursor: default;
+#pager {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
 }
 
-#pager button {
+.arrows button {
     position: fixed;
     top: 50%;
     transform: translateY(-50%);
     width: 48px;
     height: 48px;
+    padding: 0;
     border-radius: 50%;
     border: 1px solid var(--borders);
     background-color: var(--cards);
@@ -292,19 +292,122 @@ body.top {
     transition: all var(--hover) ease;
 }
 
-#pager #prev {
+.arrows #prev {
     left: 32px;
 }
 
-#pager #next {
+.arrows #next {
     right: 32px;
 }
 
-#pager button:hover:not(:disabled) {
+.arrows button:hover:not(:disabled) {
     transform: translateY(-50%) scale(1.08);
 }
 
-#pager button:disabled {
+.arrows button:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.arrows button:disabled {
     opacity: 0.3;
     cursor: default;
+}
+
+
+#confirm-delete {
+    background-color: var(--cards);
+    color: var(--primary-text);
+    border: 1px solid var(--borders);
+    border-radius: var(--card-corners);
+    padding: 24px 32px;
+    font-family: inherit;
+    max-width: 340px;
+    width: 90vw;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#confirm-delete::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+#confirm-delete p {
+    margin: 0 0 20px;
+    color: var(--primary-text);
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.dialog-actions button {
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--borders);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--primary-text);
+    transition: all var(--hover) ease;
+}
+
+#confirm-delete-btn {
+    background-color: var(--primary-text);
+    color: var(--bg);
+    border: none;
+}
+
+.dialog-actions button:hover {
+    transform: scale(1.06);
+}
+
+#pager.arrows button:hover:not(:disabled) {
+    transform: translateY(-50%) scale(1.08);
+}
+
+#pager.arrows button:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.92);
+}
+
+#toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    background-color: var(--cards);
+    color: var(--primary-text);
+    border: 1px solid var(--borders);
+    border-radius: 999px;
+    font-size: 15px;
+    z-index: 10;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#toast.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(16px);
+}
+
+#toast-close {
+    background: none;
+    border: none;
+    color: var(--secondary-text);
+    font-size: 16px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+#toast-close:hover {
+    color: var(--primary-text);
 }
