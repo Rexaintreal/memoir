@@ -43,6 +43,48 @@ if (save) {
     })
 }
 
+const record = document.querySelector("#record");
+
+if (record) {
+    const icon = record.querySelector("i");
+    const label = record.querySelector("span");
+    let recorder;
+
+    record.addEventListener("click", async () => {
+        if (recorder && recorder.state === "recording") {
+            recorder.stop();
+            return;
+        }
+        record.disabled = true;
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia ({ audio: true });
+            const chunks = [];
+            recorder = new MediaRecorder(stream);
+
+            recorder.addEventListener("dataavailable", (event) => chunks.push(event.data));
+
+            recorder.addEventListener("stop", () => {
+                stream.getTracks().forEach((track) => track.stop());
+                record.classList.remove("recording");
+                icon.className = "fa-solid fa-microphone";
+                label.textContent = "Record";
+
+                const audio = new Blob(chunks, { type: recorder.mimeType });
+                console.log("Recorded bytes:", audio.size);
+            });
+
+            recorder.start();
+            record.classList.add("recording");
+            icon.className = "fa-solid fa-stop";
+            label.textContent = "Stop";
+        } catch(error) {
+            console.error(error);
+            label.textContent = "Mic unavailable, check permission";
+        }
+        record.disabled = false;
+    });
+}
+
 if (list) {
     const log = JSON.parse(localStorage.getItem("entries")) || {};
     const names = Object.keys(log).sort().reverse();

@@ -99,7 +99,7 @@ nav a:hover {
 
 #entry {
     width: min(760px, 90vw);
-    height: 42vh;
+    height: 36vh;
     padding: 24px;
     border-radius: var(--card-corners);
     border: 1px solid var(--borders);
@@ -575,3 +575,26 @@ body.top {
     color: var(--secondary-text);
     font-size: 14px;
 }
+
+#record {
+    margin-top: 16px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--borders);
+    background-color: var(--cards);
+    color: var(--primary-text);
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all var(--hover) ease;
+}
+
+#record:hover {
+    transform: scale(1.08);
+}
+
+#record.recording {
+    background-color: var(--primary-text);
+    color: var(--bg);
+}
+
