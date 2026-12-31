@@ -15,6 +15,7 @@ Memoir is a minimal jorunaling app where you can write about your day without be
 - **Stats for nerds (`N` key)** that toggles a bottom-left panel showing your total entries, word count, `localStorage` size in bytes, and page load time (ignored while typing in the journal editor)
 * **Animated landing page (`/`)** animation copied from a website credits below :p
 * **Daily writing page (`/write`)** with today's formatted date, a clean Newsreader serif editor, and three mood options (Good, Okay, Bad)
+* **Voice typing** records from your mic and turns speech into text in the browser with Whisper (`whisper-tiny.en`, English only). The model downloads on first use with a progress bar. Accuracy is limited, so check the text before saving
 * **Journal card carousel (`/journals`)** that lets you glide through your past entries with a centered active card, tilted preview cards on each side, and side arrow navigation (used claude for this)
 * **Full entry view (`/entry?date=...`)** with Previous and Next entry stepping, a custom delete confirmation dialog, and a toast notification that auto-dismisses after 3 seconds (or when you click the close icon)
 * **Dark and light mode** saved in `localStorage` and applied in `<head>` before the page paints so switching pages doesn't flash
@@ -60,8 +61,7 @@ Fast api is cool so it serves 4 html pages and static files the jorunaling happe
 ## AI use & Credits
 * **Journal carousel animation:** Created with help from Claude
 * **Animated wave lines background (`index.html`):** Adapted from [AI CSS Animations](https://www.aicssanimations.com/directory/Animated-Backgrounds/wave-lines) and restyled to match Memoir's light/dark theme variables
-
-
+* **Voice typing:** using [Transformers.js](https://github.com/huggingface/transformers.js) and OpenAI's Whisper model
 
 ## Project structure (made using tree /f)
 
@@ -89,7 +89,7 @@ requirements.txt
 
 ## Privacy
 
-Everything you write is stored locally in your browser via `localStorage`. Nothing is sent to a server or third-party service.
+Your entries are stored in your browser via `localStorage`, and voice recordings are processed on your device. Neither is uploaded. The app does download fonts, icons, the speech library and the voice model from Google Fonts, cdnjs, jsDelivr and Hugging Face.
 
 ## License
 

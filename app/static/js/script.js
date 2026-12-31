@@ -45,7 +45,8 @@ if (save) {
 
 let transcriberPromise;
 
-function showStatus(message, percent) {
+function showStatus(message, percent, busy) {
+    document.querySelector("#voice-status").classList.toggle("busy", Boolean(busy));
     const bar = document.querySelector("#voice-progress");
     document.querySelector("#voice-status").hidden = !message;
     document.querySelector("#voice-text").textContent = message;
@@ -96,7 +97,7 @@ async function transcribe(blob) {
     if (peak < 0.01) return "";
 
     const transcriber = await loadTranscriber();
-    showStatus("Turning your speech into text...");
+    showStatus("Turning your speech into text...", undefined, true);
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     const result = await transcriber(samples, {
