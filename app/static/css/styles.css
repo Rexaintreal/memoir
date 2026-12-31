@@ -564,3 +564,14 @@ body.top {
     color: var(--bg);
     font-weight: 700;
 }
+
+
+#streak {
+    margin: 12px 0 0;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background-color: var(--cards);
+    border: 1px solid var(--borders);
+    color: var(--secondary-text);
+    font-size: 14px;
+}

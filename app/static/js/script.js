@@ -202,4 +202,23 @@ if (calendar) {
 
         calendar.append(box);
     }
+
+    let streak = 0;
+    const check = new Date();
+
+    if (!log[check.toLocaleDateString("en-CA")]) {
+        check.setDate(check.getDate() - 1);
+    }
+
+    while (log[check.toLocaleDateString("en-CA")]) {
+        streak += 1;
+        check.setDate(check.getDate() - 1);
+    }
+
+    document.querySelector("#streak").innerHTML =
+        streak === 0
+            ? "No streak yet"
+            : streak === 1
+                ? '<i class="fa-solid fa-fire"></i> 1 day streak'
+                : '<i class="fa-solid fa-fire"></i> ' + streak + " day streak";
 }
