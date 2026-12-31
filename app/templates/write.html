@@ -25,6 +25,10 @@
     <p id="today"></p>
     <textarea id="entry" placeholder="How's your day going?"></textarea>
     <button id="record" type="button"><i class="fa-solid fa-microphone"></i> <span>Record</span></button>
+    <div id="voice-status" hidden>
+        <span id="voice-text" role="status"></span>
+        <progress id="voice-progress" max="100" value="0" hidden></progress>
+    </div>
     <p id="feeling">How are you feeling?</p>
     <div id="moods">
         <button data-mood="good"><i class="fa-regular fa-face-smile"></i><span>Good</span></button>

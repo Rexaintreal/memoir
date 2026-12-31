@@ -598,3 +598,20 @@ body.top {
     color: var(--bg);
 }
 
+#voice-status {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+#voice-progress {
+    display: block;
+    width: min(320px, 80vw);
+    margin: 8px auto 0;
+    accent-color: var(--primary-text);
+}
+
+#voice-progress[hidden] {
+    display: none;
+}

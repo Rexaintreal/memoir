@@ -43,7 +43,69 @@ if (save) {
     })
 }
 
-const record = document.querySelector("#record");
+let transcriberPromise;
+
+function showStatus(message, percent) {
+    const bar = document.querySelector("#voice-progress");
+    document.querySelector("#voice-status").hidden = !message;
+    document.querySelector("#voice-text").textContent = message;
+    bar.hidden = percent === undefined;
+    if (percent !== undefined) bar.value = percent;
+}
+
+function loadTranscriber() {
+    if (transcriberPromise) return transcriberPromise;
+
+    const downloaded = localStorage.getItem("voiceModelReady");
+    const files = {};
+    let shown = 0;
+    showStatus(downloaded ? "Loading voice model..." : "Downloading voice model (one time only)...", downloaded ? undefined : 0);
+
+    transcriberPromise = import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1")
+        .then(({ pipeline }) => pipeline("automatic-speech-recognition", "onnx-community/whisper-tiny.en", {
+            dtype: { encoder_model: "fp32", decoder_model_merged: "q4" },
+            progress_callback: (info) => {
+                if (downloaded || info.status !== "progress" || !info.file.endsWith(".onnx")) return;
+                files[info.file] = info;
+                const all = Object.values(files);
+                const loaded = all.reduce((sum, f) => sum + f.loaded, 0);
+                const total = all.reduce((sum, f) => sum + f.total, 0);
+                shown = Math.max(shown, Math.round((loaded / total) * 100));
+                showStatus("Downloading voice model (one time only): " + shown + "%", shown);
+            }
+        }))
+        .then((transcriber) => {
+            localStorage.setItem("voiceModelReady", "1");
+            return transcriber;
+        })
+        .catch((error) => {
+            transcriberPromise = null;
+            throw error;
+        });
+    return transcriberPromise;
+}
+
+async function transcribe(blob) {
+    const context = new AudioContext({ sampleRate: 16000 });
+    const decoded = await context.decodeAudioData(await blob.arrayBuffer());
+    await context.close();
+
+    const samples = decoded.getChannelData(0);
+    const peak = samples.reduce((max, s) => Math.max(max, Math.abs(s)), 0);
+    console.log("Loudest point:", peak);
+    if (peak < 0.01) return "";
+
+    const transcriber = await loadTranscriber();
+    showStatus("Turning your speech into text...");
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const result = await transcriber(samples, {
+        chunk_length_s: 30,
+        stride_length_s: 5,
+        no_repeat_ngram_size: 3
+    });
+    return result.text.trim();
+}
 
 if (record) {
     const icon = record.querySelector("i");
@@ -57,29 +119,43 @@ if (record) {
         }
         record.disabled = true;
         try {
-            const stream = await navigator.mediaDevices.getUserMedia ({ audio: true });
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             const chunks = [];
             recorder = new MediaRecorder(stream);
 
             recorder.addEventListener("dataavailable", (event) => chunks.push(event.data));
 
-            recorder.addEventListener("stop", () => {
+            recorder.addEventListener("stop", async () => {
                 stream.getTracks().forEach((track) => track.stop());
                 record.classList.remove("recording");
                 icon.className = "fa-solid fa-microphone";
                 label.textContent = "Record";
+                record.disabled = true;
 
-                const audio = new Blob(chunks, { type: recorder.mimeType });
-                console.log("Recorded bytes:", audio.size);
+                try {
+                    const text = await transcribe(new Blob(chunks, { type: recorder.mimeType }));
+                    if (text) {
+                        const box = document.querySelector("#entry");
+                        box.value += (box.value ? " " : "") + text;
+                        showStatus("");
+                    } else {
+                        showStatus("I couldn't hear anything. Check your microphone and try again.");
+                    }
+                } catch (error) {
+                    console.error(error);
+                    showStatus("Couldn't turn that into text. Check your connection and try again.");
+                }
+                record.disabled = false;
             });
 
             recorder.start();
             record.classList.add("recording");
             icon.className = "fa-solid fa-stop";
             label.textContent = "Stop";
-        } catch(error) {
+            showStatus("Recording... click Stop when you're done.");
+        } catch (error) {
             console.error(error);
-            label.textContent = "Mic unavailable, check permission";
+            showStatus("Mic unavailable. Check the browser's microphone permission.");
         }
         record.disabled = false;
     });
