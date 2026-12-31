@@ -484,3 +484,49 @@ body.top {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+.banner {
+    position: fixed;
+    top: 98px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 20px;
+    border-radius: 999px;
+    background-color: var(--cards);
+    border: 1px solid var(--borders);
+    color: var(--secondary-text);
+    font-size: 14px;
+    white-space: nowrap;
+    z-index: 2;
+    animation: banner-float 3.5s ease-in-out infinite;
+    transition: background-color var(--slow) ease, border-color var(--slow) ease, color var(--slow) ease;
+}
+
+@keyframes banner-float {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-6px);
+    }
+}
+
+#stats {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    min-width: 180px;
+    min-height: 48px;
+    padding: 16px 20px;
+    background-color: var(--cards);
+    color: var(--primary-text);
+    border: 1px solid var(--borders);
+    border-radius: var(--card-corners);
+    font-size: 14px;
+    z-index: 10;
+}
+
+#stats.hidden {
+    display: none;
+}

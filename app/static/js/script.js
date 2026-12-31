@@ -136,3 +136,15 @@ if (heading) {
         window.location.href = "/journals";
     });
 }
+
+const stats = document.createElement("div");
+stats.id = "stats";
+stats.classList.add("hidden");
+document.body.append(stats);
+
+document.addEventListener("keydown", (event) => {
+    if (event.target.tagName === "TEXTAREA") return;
+    if (event.key.toLowerCase() === "n") {
+        stats.classList.toggle("hidden");
+    }
+});
