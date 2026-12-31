@@ -7,7 +7,7 @@ Memoir is a minimal jorunaling app where you can write about your day without be
 
 ## Live Link
 
-- **Vercel:** https://memoir-two-delta.vercel.app/write
+- **Vercel:** https://memoir-two-delta.vercel.app/
 
 
 ## Features (not much but cool stuff :3)
@@ -25,7 +25,7 @@ Memoir is a minimal jorunaling app where you can write about your day without be
 
 * **Backend:** Python, FastAPI, Jinja2
 * **Frontend:** HTML, CSS, JavaScript
-* **Fonts & Icons:** [Newsreader](https://fonts.google.com/specimen/Newsreader), [Nunito](https://fonts.google.com/specimen/Nunito), [Font Awesome](https://fontawesome.com/)
+- **Fonts & Icons:** [Newsreader](https://fonts.google.com/specimen/Newsreader) and [Nunito](https://fonts.google.com/specimen/Nunito) (via Google Fonts), [Font Awesome](https://cdnjs.com/libraries/font-awesome) (via cdnjs)
 
 
 ## Running it locally (try this its cool!)
@@ -46,7 +46,7 @@ pip install -r requirements.txt
 3. Start the app:
 
 ```bash
-fastapi dev app/main.py
+uvicorn app.main:app --reload
 ```
 
 Then open http://127.0.0.1:8000 in your browser.
