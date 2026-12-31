@@ -516,20 +516,126 @@ body.top {
     position: fixed;
     bottom: 24px;
     left: 24px;
-    min-width: 180px;
-    padding: 16px 20px;
+    width: 240px;
+    padding: 16px;
     background-color: var(--cards);
     color: var(--primary-text);
     border: 1px solid var(--borders);
     border-radius: var(--card-corners);
-    font-size: 14px;
-    white-space: pre-line;
-    line-height: 1.6;
+    font-size: 13px;
     z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
+
 
 #stats.hidden {
     display: none;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.stats-grid div {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px;
+    background-color: var(--bg);
+    border: 1px solid var(--borders);
+    border-radius: var(--button-corners);
+}
+
+.stats-grid strong {
+    font-size: 16px;
+    color: var(--primary-text);
+}
+
+.stats-grid span {
+    font-size: 11px;
+    color: var(--secondary-text);
+}
+
+.stats-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--secondary-text);
+    margin-bottom: 6px;
+}
+
+.stat-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    width: 48px;
+    text-transform: capitalize;
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+.stat-track {
+    flex: 1;
+    height: 6px;
+    background-color: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    background-color: var(--primary-text);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.stat-val {
+    width: 18px;
+    text-align: right;
+    font-size: 12px;
+    color: var(--primary-text);
+}
+
+.sparkline {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 52px;
+    gap: 6px;
+    padding-top: 4px;
+}
+
+.spark-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+}
+
+.spark-bar {
+    width: 100%;
+    background-color: var(--primary-text);
+    border-radius: 4px;
+}
+
+.spark-col span {
+    font-size: 10px;
+    color: var(--secondary-text);
+}
+
+.stats-empty {
+    font-size: 12px;
+    color: var(--secondary-text);
 }
 
 #calendar {

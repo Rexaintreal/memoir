@@ -269,17 +269,73 @@ function fillStats() {
     const keys = Object.keys(log);
 
     let words = 0;
+    const moodCount = {};
+
     keys.forEach((day) => {
         const text = log[day].text.trim();
         if (text) {
             words += text.split(/\s+/).length;
         }
+        const mood = log[day].mood || "unknown";
+        moodCount[mood] = (moodCount[mood] || 0) + 1;
     });
 
     const bytes = new Blob([raw]).size;
     const ms = Math.round(performance.getEntriesByType("navigation")[0].duration);
 
-    stats.textContent = "Entries: " + keys.length + "\n" + "Words: " + words + "\n" + "Storage: " + bytes + " bytes\n" + "Load time: " + ms + " ms";
+    const moodEntries = Object.entries(moodCount).sort((a, b) => b[1] - a[1]);
+    const moodRows = moodEntries.map(([mood, count]) => {
+        const pct = keys.length ? Math.round((count / keys.length) * 100) : 0;
+        return `
+            <div class="stat-bar-row">
+                <span class="stat-label">${mood}</span>
+                <div class="stat-track"><div class="stat-fill" style="width: ${pct}%"></div></div>
+                <span class="stat-val">${count}</span>
+            </div>
+        `;
+    }).join("");
+
+    const last7 = [];
+    let maxWords = 1;
+    for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.toLocaleDateString("en-CA");
+        const dayText = log[key] ? log[key].text.trim() : "";
+        const dayWords = dayText ? dayText.split(/\s+/).length : 0;
+        maxWords = Math.max(maxWords, dayWords);
+        last7.push({
+            label: d.toLocaleDateString("en-GB", { weekday: "narrow" }),
+            words: dayWords
+        });
+    }
+
+    const weekBars = last7.map((d) => {
+        const h = d.words ? Math.max(12, Math.round((d.words / maxWords) * 100)) : 4;
+        return `
+            <div class="spark-col" title="${d.words} words">
+                <div class="spark-bar" style="height: ${h}%; opacity: ${d.words ? 1 : 0.2}"></div>
+                <span>${d.label}</span>
+            </div>
+        `;
+    }).join("");
+
+    stats.innerHTML = `
+        <div class="stats-grid">
+            <div><strong>${keys.length}</strong><span>Entries</span></div>
+            <div><strong>${words}</strong><span>Words</span></div>
+            <div><strong>${bytes}B</strong><span>Storage</span></div>
+            <div><strong>${ms}ms</strong><span>Load</span></div>
+        </div>
+        <div class="stats-section">
+            <div class="stats-title">Moods</div>
+            ${moodRows || '<div class="stats-empty">No entries yet</div>'}
+        </div>
+        <div class="stats-section">
+            <div class="stats-title">Last 7 days (words)</div>
+            <div class="sparkline">${weekBars}</div>
+        </div>
+    `;
 }
 
 document.addEventListener("keydown", (event) => {
