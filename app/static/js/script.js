@@ -142,9 +142,29 @@ stats.id = "stats";
 stats.classList.add("hidden");
 document.body.append(stats);
 
+function fillStats() {
+    const raw = localStorage.getItem("entries") || "";
+    const log = JSON.parse(raw || "{}");
+    const keys = Object.keys(log);
+
+    let words = 0;
+    keys.forEach((day) => {
+        const text = log[day].text.trim();
+        if (text) {
+            words += text.split(/\s+/).length;
+        }
+    });
+
+    const bytes = new Blob([raw]).size;
+    const ms = Math.round(performance.getEntriesByType("navigation")[0].duration);
+
+    stats.textContent = "Entries: " + keys.length + "\n" + "Words: " + words + "\n" + "Storage: " + bytes + " bytes\n" + "Load time: " + ms + " ms";
+}
+
 document.addEventListener("keydown", (event) => {
     if (event.target.tagName === "TEXTAREA") return;
     if (event.key.toLowerCase() === "n") {
+        fillStats();
         stats.classList.toggle("hidden");
     }
 });

@@ -517,13 +517,14 @@ body.top {
     bottom: 24px;
     left: 24px;
     min-width: 180px;
-    min-height: 48px;
     padding: 16px 20px;
     background-color: var(--cards);
     color: var(--primary-text);
     border: 1px solid var(--borders);
     border-radius: var(--card-corners);
     font-size: 14px;
+    white-space: pre-line;
+    line-height: 1.6;
     z-index: 10;
 }
 
